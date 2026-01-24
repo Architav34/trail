@@ -133,8 +133,7 @@ test('[AUTO] [ODK] form automation - Select NO for all questions', async ({ page
 
   const thankYouContent = page.locator('.vex-content');
   await expect(thankYouContent).toContainText('Thank you for participating!', { timeout: 10000 });
-  await page.screenshot({ path: 'odk-final.png', fullPage: true });
-
+  await page.screenshot({ path: 'playwright-report/odk-final.png', fullPage: true }); 
 
   await page.close();
   console.log('✅ Form submitted');
