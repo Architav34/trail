@@ -47,7 +47,7 @@ module.exports = defineConfig({
           project: process.env.QASE_PROJECT_CODE || 'DN',
           run: {
             complete: true,
-            title: `Playwright Test Run - ${new Date().toLocaleString()}`,
+            title: `CI Run - ${process.env.GITHUB_RUN_NUMBER || 'Local'}`,
           },
           uploadAttachments: true,
         },
