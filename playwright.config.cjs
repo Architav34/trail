@@ -5,18 +5,15 @@ const { defineConfig, devices } = require('@playwright/test');
 require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 console.log(`✅ Loaded Qase ENV: PROJECT=${process.env.QASE_PROJECT_CODE}, TOKEN=${!!process.env.QASE_API_TOKEN}`);
 
-
-// ✅ Enable Qase debug logs (you can remove later)
+// ✅ Enable Qase debug logs
 process.env.DEBUG = 'qase:*';
+
 try {
   require.resolve('playwright-qase-reporter');
   console.log('✅ Qase reporter is resolvable and ready for Playwright.');
-  // @ts-ignore
-  
 } catch (e) {
   console.error('❌ Qase reporter not found!', e);
 }
-
 
 module.exports = defineConfig({
   testDir: './',
@@ -30,7 +27,6 @@ module.exports = defineConfig({
     /test\/ODK\/new\.js/,
     /test\/ODK\/htmltag\.js/,
     /test\/ODK\/.*\.js/,
-    ///test\/qase-check\.js/,
   ],
 
   fullyParallel: true,
@@ -38,18 +34,19 @@ module.exports = defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
 
-  /* ✅ Qase + HTML reporters */
-reporter: [
+  reporter: [
     [
       'playwright-qase-reporter',
       {
+        mode: 'testops',  // ✅ moved here
+        debug: true,      // ✅ moved here
         testops: {
           api: {
-            token: process.env.QASE_API_TOKEN, // ✅ correct new key
+            token: process.env.QASE_API_TOKEN,
           },
-          project: process.env.QASE_PROJECT_CODE , // ✅ correct new key
+          project: process.env.QASE_PROJECT_CODE || 'DN',
           run: {
-            complete: true, // ✅ auto-close run
+            complete: true,
             title: `Playwright Test Run - ${new Date().toLocaleString()}`,
           },
           uploadAttachments: true,
@@ -59,6 +56,7 @@ reporter: [
     ['list'],
     ['html'],
   ],
+
   use: {
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',

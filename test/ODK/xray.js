@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
+//mport { qase } from 'playwright-qase-reporter';
 import { faker } from '@faker-js/faker';
+import { qase } from 'playwright-qase-reporter';
 
 test('ODK form automation with dynamic dropdowns, waits, and numeric validations', async ({ page }) => {
   await page.goto('https://sangrahiuat.piramalswasthya.org/-/single/c11e397358ed051c99ebc4f44d9ca89b0536f8b96b85722b7e9b9edbd94fc5c2?st=wcqKnpg6el1DdPOriozXiXNFbXIZTIHEI0!ZSsWB2!V1NQ!JI1VmZjpbXW6a7iDI');

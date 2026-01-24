@@ -1,8 +1,14 @@
 {
-    "servers": {
-        "selenium": {
+  "servers": {
+    "selenium": {
       "command": "npx",
       "args": ["-y", "@angiejones/mcp-selenium"]
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "C:/Users/Harsh/Downloads/new-course/odk/mcp-playwright/index.js"
+      ]
     }
-    }
+  }
 }
