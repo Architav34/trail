@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { qase } from 'playwright-qase-reporter';
 import { faker } from '@faker-js/faker';
 
-test('[AUTO] ODK form automation - Select NO for all questions', async ({ page }) => {
+test('[AUTO] [ODK] form automation - Select NO for all questions', async ({ page }) => {
   qase.id(6);
 
   await page.goto('https://sangrahiuat.piramalswasthya.org/-/single/JnDocVcnqt0L8NfA65aSBgpYFexezu9?st=YjtDgr6N!3EHD63usOiWyYKEnoXtF9aqnQO5JdlsSHWXjzuV9Mne0n3hHkTbT5Ae');
@@ -136,4 +136,6 @@ test('[AUTO] ODK form automation - Select NO for all questions', async ({ page }
 
   await page.close();
   console.log('✅ Form submitted');
+  await page.screenshot({ path: 'test-results/odk-final.png', fullPage: true });
+
 });
